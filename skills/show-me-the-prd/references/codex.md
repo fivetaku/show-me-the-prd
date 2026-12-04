@@ -32,3 +32,4 @@ Turn 4 카드의 가정 문항은 Codex에서도 SKILL.md Turn 3.5 모호성 스
 
 - 첫 실행 설정(`setup/setup.sh`)은 Claude Code 전용이다. Codex에서는 실행하지 않는다.
 - 다음 단계 안내의 goaljaby는 Codex의 goaljaby 스킬로 넘긴다(승인하면 그 스킬이 `create_goal`로 골을 시작한다).
+- 역PRD 모드의 `scripts/reverse_prd.py`는 SKILL.md가 있는 폴더 기준 경로다. Codex에서도 같은 명령(`python3 <스킬 폴더>/scripts/reverse_prd.py …`)으로 실행한다.

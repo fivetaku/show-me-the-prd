@@ -116,6 +116,14 @@ Each feature in the feature-selection step is labeled:
 | `03_PHASES.md` | Phase-by-phase plan with start prompts | Reference for build order |
 | `04_PROJECT_SPEC.md` | AI behavior rules + "never do this" list | Share with AI on every session |
 
+### Reverse PRD mode (existing repo)
+
+Point it at an existing repository and ask for a PRD. It first builds a fact table (`PRD/.reverse-draft/facts.json`: entry points, commands, routes, data structures, tests — each with `file:line`), and every factual sentence in the PRD cites a row. Anything the code cannot tell (intent, KPIs, target users) is marked `[추정]` (estimate) and goes to the assumption ledger. The draft stays in `PRD/.reverse-draft/` until you approve it; the draft's sha256 is recorded in the ledger before it moves to `PRD/`.
+
+### Ambiguity scan
+
+After the draft, each assumption in the ledger gets an impact (1–3) × uncertainty (1–3) score. Only the top 5 are candidates for the confirmation card, so the questions you see are the ones most likely to change the plan — with no extra questions.
+
 ### Enhancement mode
 
 If you already have a spec or notes, share them before running the command. The plugin reads them, identifies what is missing against the four-document standard, and runs only the questions needed to fill the gaps.

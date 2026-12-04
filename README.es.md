@@ -114,6 +114,14 @@ Cada funcionalidad del paso de selección lleva su etiqueta:
 | `03_PHASES.md` | Plan fase a fase con prompts de arranque | Referencia para el orden de construcción |
 | `04_PROJECT_SPEC.md` | Reglas de comportamiento de la IA + lista de "nunca hagas esto" | Compártelo con la IA en cada sesión |
 
+### Modo PRD inverso (repositorio existente)
+
+Si le das la ruta de un repositorio existente y pides un PRD, primero construye una tabla de hechos (`PRD/.reverse-draft/facts.json`: puntos de entrada, comandos, rutas, estructuras de datos y pruebas, cada una con `file:line`), y cada frase factual del PRD cita una fila. Lo que el código no puede decir (intención, KPI, usuarios) se marca `[추정]` (estimación) y va al registro de supuestos. El borrador queda en `PRD/.reverse-draft/` hasta que lo apruebes; su sha256 se registra antes de moverlo a `PRD/`.
+
+### Escaneo de ambigüedad
+
+Tras el borrador, cada supuesto recibe una puntuación de impacto (1–3) × incertidumbre (1–3). Solo los 5 primeros son candidatos para la tarjeta de confirmación, sin añadir preguntas.
+
 ### Modo de mejora
 
 Si ya tienes una especificación o notas, compártelas antes de ejecutar el comando. El plugin las lee, identifica qué falta respecto al estándar de cuatro documentos y ejecuta solo las preguntas necesarias para rellenar los huecos.
