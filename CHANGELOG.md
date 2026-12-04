@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.0 — 2026-12-04
 - 기존 레포 역PRD 모드: 레포 경로를 주면 사실표(`PRD/.reverse-draft/facts.json`, 행마다 `file:line`)를 먼저 만들고 PRD 사실 문장은 `[FACT-###]`로 인용, 코드로 알 수 없는 의도·KPI·대상은 `[추정]` + 가정 원장. 초안은 `PRD/.reverse-draft/`에, 승인 시 초안 sha256을 원장에 남기고 정식 위치로. 도우미 `scripts/reverse_prd.py`(facts·lint·sample·approve, 표준 라이브러리)
 - 모호성 스캔(Turn 3.5): 초안 뒤 가정 원장 항목마다 영향(1~3)×불확실성(1~3) 점수를 매겨 상위 최대 5개만 확인 카드 후보로 쓴다. 원장 표에 `영향`·`불확실성`·`점수`·`카드 선정` 열 추가. 질문 예산은 그대로(카드 ≤4문항, 첫 옵션은 추천안)
 
