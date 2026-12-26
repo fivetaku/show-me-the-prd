@@ -46,7 +46,7 @@
 
 ## 수집 절차
 
-1. **접근 순서**: insane-search 플러그인이 캐시에 있으면 `python3 -m engine "<URL>"` (스킬 디렉토리에서) 먼저. 없거나 실패하면 Playwright/브라우저 MCP로 페이지 로드 후 `img` 태그에서 CDN URL 추출 (`cdn.dribbble.com/userupload`, `cdn.cosmos.so` 등).
+1. **접근 순서**: insane-search 플러그인이 캐시에 있으면 `cd <insane-search 스킬 폴더> && python3 -m engine "<URL>"` 먼저(작업 폴더에서 바로 치지 않는다). 없거나 실패하면 Playwright/브라우저 MCP로 페이지 로드 후 `img` 태그에서 CDN URL 추출 (`cdn.dribbble.com/userupload`, `cdn.cosmos.so` 등).
 2. **다운로드**: CDN 이미지는 Referer 헤더(출처 사이트 루트)를 넣어 curl로 저장. Dribbble은 `?format=webp&resize=800x600` 파라미터로 적정 크기 지정.
 3. **비전 스크리닝 (필수)**: 다운로드한 이미지를 Read 도구로 직접 열어 판정한다. alt 텍스트 매칭만 믿지 않는다 — 모바일/데스크톱 구분, 스타일 부합 여부는 이미지를 봐야만 안다. 6~8장 받아 **상위 3~5장만 keep**.
 4. **저장**: `PRD/references/` 폴더에 이미지 + `sources.json`.
